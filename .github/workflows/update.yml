@@ -1,0 +1,49 @@
+name: Update to the latest release
+
+# Uses the repository's own token, so no personal access token is needed. GitHub turns off
+# the schedule after 60 days without activity. Turn it on again on the Actions page.
+on:
+  schedule:
+    - cron: "23 4 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+
+      - name: Update the version and changelog
+        env:
+          GH_TOKEN: ${{ github.token }}
+          APP_REPO: Joakim-Flogaard/Pawbby-Reborn
+        run: |
+          set -euo pipefail
+          version="$(gh release view --repo "$APP_REPO" --json tagName --jq .tagName)"
+          version="${version#v}"
+          if ! [[ "$version" =~ ^[0-9]+\.[0-9]+\.[0-9]+$ ]]; then
+            echo "Unexpected version: $version"
+            exit 1
+          fi
+          if grep -qxF "version: \"$version\"" pawbby_reborn/config.yaml; then
+            echo "Already at $version"
+            exit 0
+          fi
+
+          sed -i "s/^version: .*/version: \"$version\"/" pawbby_reborn/config.yaml
+          sed -i "s/^\(FROM [^:]*\):.*/\1:$version/" pawbby_reborn/Dockerfile
+          {
+            printf '# %s\n\n' "$version"
+            gh release view "v$version" --repo "$APP_REPO" --json body --jq .body
+            printf '\n'
+            cat pawbby_reborn/CHANGELOG.md
+          } > changelog.tmp
+          mv changelog.tmp pawbby_reborn/CHANGELOG.md
+
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -am "chore: update to $version"
+          git push

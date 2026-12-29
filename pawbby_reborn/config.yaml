@@ -1,0 +1,19 @@
+name: Pawbby Reborn (fork)
+description: Local dashboard for Pawbby smart litter boxes, with OpenID Connect login
+version: "1.2.0"
+slug: pawbby_reborn
+url: https://github.com/Joakim-Flogaard/Pawbby-Reborn
+arch:
+  - amd64
+  - aarch64
+startup: services
+boot: auto
+# Litter boxes announce themselves with UDP broadcasts, which only reach the host network
+host_network: true
+webui: http://[HOST]:[PORT:3333]
+# Only used to import a database from another installation on the first start
+map:
+  - type: share
+    read_only: true
+environment:
+  DATABASE_URL: file:/data/pawbby.db
