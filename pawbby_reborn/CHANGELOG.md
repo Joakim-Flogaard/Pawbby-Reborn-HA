@@ -1,3 +1,14 @@
+# 1.3.1
+
+## What's Changed
+* fix(deps): patch vulnerable packages and upgrade to Node.js 26 by @Joakim-Flogaard in https://github.com/Joakim-Flogaard/Pawbby-Reborn/pull/20
+* chore: release 1.3.1 by @Joakim-Flogaard in https://github.com/Joakim-Flogaard/Pawbby-Reborn/pull/21
+* fix(ci): build the arm64 image on arm64 hardware by @Joakim-Flogaard in https://github.com/Joakim-Flogaard/Pawbby-Reborn/pull/22
+* fix(ci): build the 1.3.1 arm64 image on arm64 hardware by @Joakim-Flogaard in https://github.com/Joakim-Flogaard/Pawbby-Reborn/pull/23
+
+
+**Full Changelog**: https://github.com/Joakim-Flogaard/Pawbby-Reborn/compare/v1.3.0...v1.3.1
+
 # 1.3.0
 
 ## What's Changed
