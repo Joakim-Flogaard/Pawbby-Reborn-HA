@@ -1,3 +1,14 @@
+# 1.3.0
+
+## What's Changed
+* feat: count visits by unknown cats separately by @Joakim-Flogaard in https://github.com/Joakim-Flogaard/Pawbby-Reborn/pull/16
+* fix(settings): do not send the password hash to the browser by @Joakim-Flogaard in https://github.com/Joakim-Flogaard/Pawbby-Reborn/pull/18
+* feat(i18n): translate all text in the app by @Joakim-Flogaard in https://github.com/Joakim-Flogaard/Pawbby-Reborn/pull/17
+* chore: release 1.3.0 by @Joakim-Flogaard in https://github.com/Joakim-Flogaard/Pawbby-Reborn/pull/19
+
+
+**Full Changelog**: https://github.com/Joakim-Flogaard/Pawbby-Reborn/compare/v1.2.1...v1.3.0
+
 # 1.2.1
 
 ## What's Changed
