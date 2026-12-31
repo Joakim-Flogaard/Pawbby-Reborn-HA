@@ -1,3 +1,13 @@
+# 1.4.1
+
+## What's Changed
+* fix: tell about new versions when the app cannot update itself by @Joakim-Flogaard in https://github.com/Joakim-Flogaard/Pawbby-Reborn/pull/44
+* refactor: keep the address of the project in one place by @Joakim-Flogaard in https://github.com/Joakim-Flogaard/Pawbby-Reborn/pull/45
+* chore: release 1.4.1 by @Joakim-Flogaard in https://github.com/Joakim-Flogaard/Pawbby-Reborn/pull/46
+
+
+**Full Changelog**: https://github.com/Joakim-Flogaard/Pawbby-Reborn/compare/v1.4.0...v1.4.1
+
 # 1.4.0
 
 ## What's Changed

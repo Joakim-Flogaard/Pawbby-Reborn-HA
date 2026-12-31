@@ -1,6 +1,6 @@
 name: Pawbby Reborn (fork)
 description: Local dashboard for Pawbby smart litter boxes, with OpenID Connect login
-version: "1.4.0"
+version: "1.4.1"
 slug: pawbby_reborn
 url: https://github.com/Joakim-Flogaard/Pawbby-Reborn
 arch:
